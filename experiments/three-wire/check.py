@@ -160,6 +160,34 @@ def check_binary_powers():
         print(f"Binary tensor power {exponent}: {scalar_products} scalar products.")
 
 
+def check_fourth_power():
+    # Counts use the three wire labels. A doubled label fixes the orientation.
+    orientations = Counter()
+    easy_words = 0
+    for word in product(range(3), repeat=4):
+        if len(set(word)) < 3:
+            easy_words += 1
+        else:
+            repeated = next(edge for edge in word if word.count(edge) == 2)
+            orientations[repeated] += 1
+    assert easy_words == 45 and all(orientations[edge] == 12 for edge in range(3))
+    # Identify the common 2-by-2 operand and concatenate the column groups.
+    entries = set()
+    offset = 0
+    for width in [4] * 12 + [2] * 24:
+        for i, j, k in product(range(2), range(2), range(width)):
+            entries.add(((i, j), (j, k + offset), (i, k + offset)))
+        offset += width
+    assert offset == 96
+    assert entries == {
+        ((i, j), (j, k), (i, k))
+        for i, j, k in product(range(2), range(2), range(offset))
+    }
+    assert easy_words * 16 + 24 * 4 + 7 * offset // 2 == 1152
+    assert easy_words * 16 + 14 * sum(orientations.values()) == 1224
+    print("Fourth-power reduction verified: 45 peeled blocks and 36 rectangles.")
+
+
 if __name__ == "__main__":
     for shape, expected in [
         ((1, 1, 1), Q(9, 4)),
@@ -169,6 +197,7 @@ if __name__ == "__main__":
     ]:
         assert all(exponent(tuple(map(Q, p))) == expected for p in permutations(shape))
     check_binary_powers()
+    check_fourth_power()
     result = binary_certificate()
     assert sum(result["leaf_cells"].values()) == 862
     print("Binary entropy bound:", result)
