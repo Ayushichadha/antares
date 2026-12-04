@@ -1,0 +1,44 @@
+{
+  "python": "3.12.14",
+  "common_setup_seconds": 0.023594258000230184,
+  "cases": 21,
+  "candidates": 70875,
+  "variants": {
+    "dictionary": {
+      "including_setup_seconds": 0.041256025000620866,
+      "seconds": [
+        0.01951757599999837,
+        0.017661767000390682,
+        0.017054236001058598
+      ],
+      "median_seconds": 0.017661767000390682,
+      "filter_rejections": 0,
+      "dictionary_lookups": 70875,
+      "ordered_completions": 42
+    },
+    "one_cut": {
+      "including_setup_seconds": 0.4845888740001101,
+      "seconds": [
+        0.4980819660013367,
+        0.45582980700055487,
+        0.4609946159998799
+      ],
+      "median_seconds": 0.4609946159998799,
+      "filter_rejections": 70791,
+      "dictionary_lookups": 84,
+      "ordered_completions": 42
+    },
+    "all_cuts": {
+      "including_setup_seconds": 0.46947767799974827,
+      "seconds": [
+        0.4458834199995181,
+        0.4548881959999562,
+        0.4454825159991742
+      ],
+      "median_seconds": 0.4458834199995181,
+      "filter_rejections": 70833,
+      "dictionary_lookups": 42,
+      "ordered_completions": 42
+    }
+  }
+}

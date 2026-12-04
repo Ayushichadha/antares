@@ -1,0 +1,2246 @@
+{
+ "development": [
+  {
+   "trial": 0,
+   "ids": [
+    3,
+    19,
+    22,
+    43
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1796462,
+   "koszul": 3,
+   "koszul_ns": 335931
+  },
+  {
+   "trial": 0,
+   "ids": [
+    3,
+    19,
+    22,
+    43
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1590129,
+   "koszul": 4,
+   "koszul_ns": 358824
+  },
+  {
+   "trial": 0,
+   "ids": [
+    3,
+    19,
+    22,
+    43
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1535089,
+   "koszul": 4,
+   "koszul_ns": 293874
+  },
+  {
+   "trial": 0,
+   "ids": [
+    3,
+    19,
+    22,
+    43
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1278969,
+   "koszul": 4,
+   "koszul_ns": 301106
+  },
+  {
+   "trial": 1,
+   "ids": [
+    8,
+    11,
+    33,
+    14
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1276214,
+   "koszul": 3,
+   "koszul_ns": 252922
+  },
+  {
+   "trial": 1,
+   "ids": [
+    8,
+    11,
+    33,
+    14
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1379469,
+   "koszul": 4,
+   "koszul_ns": 280112
+  },
+  {
+   "trial": 1,
+   "ids": [
+    8,
+    11,
+    33,
+    14
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1396594,
+   "koszul": 4,
+   "koszul_ns": 285611
+  },
+  {
+   "trial": 1,
+   "ids": [
+    8,
+    11,
+    33,
+    14
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1244334,
+   "koszul": 4,
+   "koszul_ns": 266671
+  },
+  {
+   "trial": 2,
+   "ids": [
+    10,
+    30,
+    42,
+    13
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1282735,
+   "koszul": 3,
+   "koszul_ns": 240165
+  },
+  {
+   "trial": 2,
+   "ids": [
+    10,
+    30,
+    42,
+    13
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1458008,
+   "koszul": 4,
+   "koszul_ns": 293183
+  },
+  {
+   "trial": 2,
+   "ids": [
+    10,
+    30,
+    42,
+    13
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1350792,
+   "koszul": 4,
+   "koszul_ns": 332560
+  },
+  {
+   "trial": 2,
+   "ids": [
+    10,
+    30,
+    42,
+    13
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1235663,
+   "koszul": 4,
+   "koszul_ns": 335158
+  },
+  {
+   "trial": 3,
+   "ids": [
+    43,
+    40,
+    29,
+    12
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1429384,
+   "koszul": 3,
+   "koszul_ns": 251604
+  },
+  {
+   "trial": 3,
+   "ids": [
+    43,
+    40,
+    29,
+    12
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1574516,
+   "koszul": 4,
+   "koszul_ns": 438606
+  },
+  {
+   "trial": 3,
+   "ids": [
+    43,
+    40,
+    29,
+    12
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1323391,
+   "koszul": 4,
+   "koszul_ns": 306149
+  },
+  {
+   "trial": 3,
+   "ids": [
+    43,
+    40,
+    29,
+    12
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1295777,
+   "koszul": 4,
+   "koszul_ns": 269141
+  },
+  {
+   "trial": 4,
+   "ids": [
+    11,
+    20,
+    38,
+    5
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1295637,
+   "koszul": 3,
+   "koszul_ns": 251242
+  },
+  {
+   "trial": 4,
+   "ids": [
+    11,
+    20,
+    38,
+    5
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1362828,
+   "koszul": 4,
+   "koszul_ns": 305710
+  },
+  {
+   "trial": 4,
+   "ids": [
+    11,
+    20,
+    38,
+    5
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1317784,
+   "koszul": 4,
+   "koszul_ns": 280101
+  },
+  {
+   "trial": 4,
+   "ids": [
+    11,
+    20,
+    38,
+    5
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1362435,
+   "koszul": 4,
+   "koszul_ns": 289097
+  },
+  {
+   "trial": 5,
+   "ids": [
+    5,
+    19,
+    11,
+    41
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1302233,
+   "koszul": 3,
+   "koszul_ns": 265551
+  },
+  {
+   "trial": 5,
+   "ids": [
+    5,
+    19,
+    11,
+    41
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1513070,
+   "koszul": 4,
+   "koszul_ns": 550741
+  },
+  {
+   "trial": 5,
+   "ids": [
+    5,
+    19,
+    11,
+    41
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1592531,
+   "koszul": 4,
+   "koszul_ns": 455289
+  },
+  {
+   "trial": 5,
+   "ids": [
+    5,
+    19,
+    11,
+    41
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1501118,
+   "koszul": 4,
+   "koszul_ns": 320912
+  },
+  {
+   "trial": 6,
+   "ids": [
+    11,
+    18,
+    9,
+    46
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1352370,
+   "koszul": 3,
+   "koszul_ns": 283352
+  },
+  {
+   "trial": 6,
+   "ids": [
+    11,
+    18,
+    9,
+    46
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1552300,
+   "koszul": 4,
+   "koszul_ns": 290281
+  },
+  {
+   "trial": 6,
+   "ids": [
+    11,
+    18,
+    9,
+    46
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1424320,
+   "koszul": 4,
+   "koszul_ns": 286824
+  },
+  {
+   "trial": 6,
+   "ids": [
+    11,
+    18,
+    9,
+    46
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1394899,
+   "koszul": 4,
+   "koszul_ns": 276218
+  },
+  {
+   "trial": 7,
+   "ids": [
+    33,
+    32,
+    3,
+    4
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1318268,
+   "koszul": 3,
+   "koszul_ns": 288354
+  },
+  {
+   "trial": 7,
+   "ids": [
+    33,
+    32,
+    3,
+    4
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1862483,
+   "koszul": 4,
+   "koszul_ns": 302834
+  },
+  {
+   "trial": 7,
+   "ids": [
+    33,
+    32,
+    3,
+    4
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1402770,
+   "koszul": 4,
+   "koszul_ns": 312039
+  },
+  {
+   "trial": 7,
+   "ids": [
+    33,
+    32,
+    3,
+    4
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1267443,
+   "koszul": 4,
+   "koszul_ns": 264699
+  },
+  {
+   "trial": 8,
+   "ids": [
+    40,
+    34,
+    47,
+    18
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1530098,
+   "koszul": 3,
+   "koszul_ns": 416849
+  },
+  {
+   "trial": 8,
+   "ids": [
+    40,
+    34,
+    47,
+    18
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1897908,
+   "koszul": 4,
+   "koszul_ns": 343476
+  },
+  {
+   "trial": 8,
+   "ids": [
+    40,
+    34,
+    47,
+    18
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1537646,
+   "koszul": 4,
+   "koszul_ns": 325204
+  },
+  {
+   "trial": 8,
+   "ids": [
+    40,
+    34,
+    47,
+    18
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1262649,
+   "koszul": 4,
+   "koszul_ns": 391874
+  },
+  {
+   "trial": 9,
+   "ids": [
+    41,
+    9,
+    18,
+    19
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1322590,
+   "koszul": 3,
+   "koszul_ns": 319169
+  },
+  {
+   "trial": 9,
+   "ids": [
+    41,
+    9,
+    18,
+    19
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1725361,
+   "koszul": 4,
+   "koszul_ns": 406127
+  },
+  {
+   "trial": 9,
+   "ids": [
+    41,
+    9,
+    18,
+    19
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1552530,
+   "koszul": 4,
+   "koszul_ns": 293323
+  },
+  {
+   "trial": 9,
+   "ids": [
+    41,
+    9,
+    18,
+    19
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1392055,
+   "koszul": 4,
+   "koszul_ns": 307872
+  },
+  {
+   "trial": 10,
+   "ids": [
+    21,
+    34,
+    41,
+    31
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1287233,
+   "koszul": 3,
+   "koszul_ns": 248564
+  },
+  {
+   "trial": 10,
+   "ids": [
+    21,
+    34,
+    41,
+    31
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1520331,
+   "koszul": 4,
+   "koszul_ns": 588676
+  },
+  {
+   "trial": 10,
+   "ids": [
+    21,
+    34,
+    41,
+    31
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1336787,
+   "koszul": 4,
+   "koszul_ns": 280500
+  },
+  {
+   "trial": 10,
+   "ids": [
+    21,
+    34,
+    41,
+    31
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1358259,
+   "koszul": 4,
+   "koszul_ns": 279932
+  },
+  {
+   "trial": 11,
+   "ids": [
+    25,
+    36,
+    16,
+    18
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1286774,
+   "koszul": 3,
+   "koszul_ns": 269015
+  },
+  {
+   "trial": 11,
+   "ids": [
+    25,
+    36,
+    16,
+    18
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1458758,
+   "koszul": 4,
+   "koszul_ns": 324706
+  },
+  {
+   "trial": 11,
+   "ids": [
+    25,
+    36,
+    16,
+    18
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1366712,
+   "koszul": 4,
+   "koszul_ns": 278650
+  },
+  {
+   "trial": 11,
+   "ids": [
+    25,
+    36,
+    16,
+    18
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1365447,
+   "koszul": 4,
+   "koszul_ns": 680355
+  },
+  {
+   "trial": 12,
+   "ids": [
+    35,
+    15,
+    47,
+    36
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1376070,
+   "koszul": 3,
+   "koszul_ns": 260141
+  },
+  {
+   "trial": 12,
+   "ids": [
+    35,
+    15,
+    47,
+    36
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1421735,
+   "koszul": 4,
+   "koszul_ns": 411579
+  },
+  {
+   "trial": 12,
+   "ids": [
+    35,
+    15,
+    47,
+    36
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1738838,
+   "koszul": 4,
+   "koszul_ns": 299260
+  },
+  {
+   "trial": 12,
+   "ids": [
+    35,
+    15,
+    47,
+    36
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1482752,
+   "koszul": 4,
+   "koszul_ns": 421402
+  },
+  {
+   "trial": 13,
+   "ids": [
+    29,
+    46,
+    9,
+    19
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1424201,
+   "koszul": 3,
+   "koszul_ns": 282554
+  },
+  {
+   "trial": 13,
+   "ids": [
+    29,
+    46,
+    9,
+    19
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1384884,
+   "koszul": 4,
+   "koszul_ns": 501403
+  },
+  {
+   "trial": 13,
+   "ids": [
+    29,
+    46,
+    9,
+    19
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1916486,
+   "koszul": 4,
+   "koszul_ns": 297382
+  },
+  {
+   "trial": 13,
+   "ids": [
+    29,
+    46,
+    9,
+    19
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1315989,
+   "koszul": 4,
+   "koszul_ns": 271277
+  },
+  {
+   "trial": 14,
+   "ids": [
+    13,
+    1,
+    21,
+    34
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1424255,
+   "koszul": 3,
+   "koszul_ns": 261074
+  },
+  {
+   "trial": 14,
+   "ids": [
+    13,
+    1,
+    21,
+    34
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1794235,
+   "koszul": 4,
+   "koszul_ns": 329581
+  },
+  {
+   "trial": 14,
+   "ids": [
+    13,
+    1,
+    21,
+    34
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1448542,
+   "koszul": 4,
+   "koszul_ns": 287276
+  },
+  {
+   "trial": 14,
+   "ids": [
+    13,
+    1,
+    21,
+    34
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1268832,
+   "koszul": 4,
+   "koszul_ns": 269056
+  },
+  {
+   "trial": 15,
+   "ids": [
+    4,
+    25,
+    37,
+    40
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1304348,
+   "koszul": 3,
+   "koszul_ns": 288138
+  },
+  {
+   "trial": 15,
+   "ids": [
+    4,
+    25,
+    37,
+    40
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1325691,
+   "koszul": 4,
+   "koszul_ns": 275243
+  },
+  {
+   "trial": 15,
+   "ids": [
+    4,
+    25,
+    37,
+    40
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1493681,
+   "koszul": 4,
+   "koszul_ns": 279861
+  },
+  {
+   "trial": 15,
+   "ids": [
+    4,
+    25,
+    37,
+    40
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1386291,
+   "koszul": 4,
+   "koszul_ns": 289003
+  },
+  {
+   "trial": 16,
+   "ids": [
+    20,
+    37,
+    29,
+    32
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1343958,
+   "koszul": 3,
+   "koszul_ns": 280441
+  },
+  {
+   "trial": 16,
+   "ids": [
+    20,
+    37,
+    29,
+    32
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1786552,
+   "koszul": 4,
+   "koszul_ns": 942762
+  },
+  {
+   "trial": 16,
+   "ids": [
+    20,
+    37,
+    29,
+    32
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 3498094,
+   "koszul": 4,
+   "koszul_ns": 330923
+  },
+  {
+   "trial": 16,
+   "ids": [
+    20,
+    37,
+    29,
+    32
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1249455,
+   "koszul": 4,
+   "koszul_ns": 547258
+  },
+  {
+   "trial": 17,
+   "ids": [
+    39,
+    8,
+    44,
+    11
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1765787,
+   "koszul": 3,
+   "koszul_ns": 495540
+  },
+  {
+   "trial": 17,
+   "ids": [
+    39,
+    8,
+    44,
+    11
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1497317,
+   "koszul": 4,
+   "koszul_ns": 318701
+  },
+  {
+   "trial": 17,
+   "ids": [
+    39,
+    8,
+    44,
+    11
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1334863,
+   "koszul": 4,
+   "koszul_ns": 306150
+  },
+  {
+   "trial": 17,
+   "ids": [
+    39,
+    8,
+    44,
+    11
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1349569,
+   "koszul": 4,
+   "koszul_ns": 303475
+  },
+  {
+   "trial": 18,
+   "ids": [
+    36,
+    19,
+    25,
+    11
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1285489,
+   "koszul": 3,
+   "koszul_ns": 325705
+  },
+  {
+   "trial": 18,
+   "ids": [
+    36,
+    19,
+    25,
+    11
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1344557,
+   "koszul": 4,
+   "koszul_ns": 300712
+  },
+  {
+   "trial": 18,
+   "ids": [
+    36,
+    19,
+    25,
+    11
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1380063,
+   "koszul": 4,
+   "koszul_ns": 274191
+  },
+  {
+   "trial": 18,
+   "ids": [
+    36,
+    19,
+    25,
+    11
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1366216,
+   "koszul": 4,
+   "koszul_ns": 262318
+  },
+  {
+   "trial": 19,
+   "ids": [
+    34,
+    22,
+    14,
+    31
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1885083,
+   "koszul": 3,
+   "koszul_ns": 260902
+  },
+  {
+   "trial": 19,
+   "ids": [
+    34,
+    22,
+    14,
+    31
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1453519,
+   "koszul": 4,
+   "koszul_ns": 282374
+  },
+  {
+   "trial": 19,
+   "ids": [
+    34,
+    22,
+    14,
+    31
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1401282,
+   "koszul": 4,
+   "koszul_ns": 306322
+  },
+  {
+   "trial": 19,
+   "ids": [
+    34,
+    22,
+    14,
+    31
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1333623,
+   "koszul": 4,
+   "koszul_ns": 307625
+  }
+ ],
+ "transfer": [
+  {
+   "trial": 0,
+   "ids": [
+    4,
+    26,
+    29,
+    57
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2125715,
+   "koszul": 3,
+   "koszul_ns": 557597
+  },
+  {
+   "trial": 0,
+   "ids": [
+    4,
+    26,
+    29,
+    57
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2114965,
+   "koszul": 4,
+   "koszul_ns": 458514
+  },
+  {
+   "trial": 0,
+   "ids": [
+    4,
+    26,
+    29,
+    57
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2165414,
+   "koszul": 4,
+   "koszul_ns": 477088
+  },
+  {
+   "trial": 0,
+   "ids": [
+    4,
+    26,
+    29,
+    57
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2063376,
+   "koszul": 4,
+   "koszul_ns": 387510
+  },
+  {
+   "trial": 1,
+   "ids": [
+    11,
+    15,
+    43,
+    19
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1902672,
+   "koszul": 3,
+   "koszul_ns": 407007
+  },
+  {
+   "trial": 1,
+   "ids": [
+    11,
+    15,
+    43,
+    19
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2114592,
+   "koszul": 4,
+   "koszul_ns": 420100
+  },
+  {
+   "trial": 1,
+   "ids": [
+    11,
+    15,
+    43,
+    19
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1973090,
+   "koszul": 4,
+   "koszul_ns": 439602
+  },
+  {
+   "trial": 1,
+   "ids": [
+    11,
+    15,
+    43,
+    19
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1858987,
+   "koszul": 4,
+   "koszul_ns": 390295
+  },
+  {
+   "trial": 2,
+   "ids": [
+    14,
+    40,
+    56,
+    17
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1968700,
+   "koszul": 3,
+   "koszul_ns": 402215
+  },
+  {
+   "trial": 2,
+   "ids": [
+    14,
+    40,
+    56,
+    17
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2098474,
+   "koszul": 4,
+   "koszul_ns": 428000
+  },
+  {
+   "trial": 2,
+   "ids": [
+    14,
+    40,
+    56,
+    17
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2165095,
+   "koszul": 4,
+   "koszul_ns": 446473
+  },
+  {
+   "trial": 2,
+   "ids": [
+    14,
+    40,
+    56,
+    17
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1923526,
+   "koszul": 4,
+   "koszul_ns": 401134
+  },
+  {
+   "trial": 3,
+   "ids": [
+    56,
+    53,
+    39,
+    17
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2062552,
+   "koszul": 3,
+   "koszul_ns": 371549
+  },
+  {
+   "trial": 3,
+   "ids": [
+    56,
+    53,
+    39,
+    17
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2195940,
+   "koszul": 4,
+   "koszul_ns": 561712
+  },
+  {
+   "trial": 3,
+   "ids": [
+    56,
+    53,
+    39,
+    17
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2051026,
+   "koszul": 4,
+   "koszul_ns": 666947
+  },
+  {
+   "trial": 3,
+   "ids": [
+    56,
+    53,
+    39,
+    17
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2237709,
+   "koszul": 4,
+   "koszul_ns": 467611
+  },
+  {
+   "trial": 4,
+   "ids": [
+    15,
+    26,
+    50,
+    7
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2164892,
+   "koszul": 3,
+   "koszul_ns": 609145
+  },
+  {
+   "trial": 4,
+   "ids": [
+    15,
+    26,
+    50,
+    7
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1977285,
+   "koszul": 4,
+   "koszul_ns": 446014
+  },
+  {
+   "trial": 4,
+   "ids": [
+    15,
+    26,
+    50,
+    7
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1959467,
+   "koszul": 4,
+   "koszul_ns": 576242
+  },
+  {
+   "trial": 4,
+   "ids": [
+    15,
+    26,
+    50,
+    7
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1843285,
+   "koszul": 4,
+   "koszul_ns": 419513
+  },
+  {
+   "trial": 5,
+   "ids": [
+    7,
+    25,
+    15,
+    54
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2176244,
+   "koszul": 3,
+   "koszul_ns": 376484
+  },
+  {
+   "trial": 5,
+   "ids": [
+    7,
+    25,
+    15,
+    54
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2018746,
+   "koszul": 4,
+   "koszul_ns": 480037
+  },
+  {
+   "trial": 5,
+   "ids": [
+    7,
+    25,
+    15,
+    54
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1940583,
+   "koszul": 4,
+   "koszul_ns": 408877
+  },
+  {
+   "trial": 5,
+   "ids": [
+    7,
+    25,
+    15,
+    54
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1906633,
+   "koszul": 4,
+   "koszul_ns": 407018
+  },
+  {
+   "trial": 6,
+   "ids": [
+    15,
+    24,
+    12,
+    60
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1830740,
+   "koszul": 3,
+   "koszul_ns": 361218
+  },
+  {
+   "trial": 6,
+   "ids": [
+    15,
+    24,
+    12,
+    60
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2002877,
+   "koszul": 4,
+   "koszul_ns": 450213
+  },
+  {
+   "trial": 6,
+   "ids": [
+    15,
+    24,
+    12,
+    60
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2239157,
+   "koszul": 4,
+   "koszul_ns": 585416
+  },
+  {
+   "trial": 6,
+   "ids": [
+    15,
+    24,
+    12,
+    60
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1978263,
+   "koszul": 4,
+   "koszul_ns": 563734
+  },
+  {
+   "trial": 7,
+   "ids": [
+    44,
+    43,
+    4,
+    5
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2039291,
+   "koszul": 3,
+   "koszul_ns": 423203
+  },
+  {
+   "trial": 7,
+   "ids": [
+    44,
+    43,
+    4,
+    5
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1998534,
+   "koszul": 4,
+   "koszul_ns": 437597
+  },
+  {
+   "trial": 7,
+   "ids": [
+    44,
+    43,
+    4,
+    5
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2234390,
+   "koszul": 4,
+   "koszul_ns": 446384
+  },
+  {
+   "trial": 7,
+   "ids": [
+    44,
+    43,
+    4,
+    5
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2316897,
+   "koszul": 4,
+   "koszul_ns": 458696
+  },
+  {
+   "trial": 8,
+   "ids": [
+    54,
+    45,
+    52,
+    24
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1966872,
+   "koszul": 3,
+   "koszul_ns": 377906
+  },
+  {
+   "trial": 8,
+   "ids": [
+    54,
+    45,
+    52,
+    24
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2228302,
+   "koszul": 4,
+   "koszul_ns": 440517
+  },
+  {
+   "trial": 8,
+   "ids": [
+    54,
+    45,
+    52,
+    24
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2667841,
+   "koszul": 4,
+   "koszul_ns": 433866
+  },
+  {
+   "trial": 8,
+   "ids": [
+    54,
+    45,
+    52,
+    24
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2421545,
+   "koszul": 4,
+   "koszul_ns": 679812
+  },
+  {
+   "trial": 9,
+   "ids": [
+    54,
+    12,
+    24,
+    25
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2039079,
+   "koszul": 3,
+   "koszul_ns": 406378
+  },
+  {
+   "trial": 9,
+   "ids": [
+    54,
+    12,
+    24,
+    25
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1945631,
+   "koszul": 4,
+   "koszul_ns": 423547
+  },
+  {
+   "trial": 9,
+   "ids": [
+    54,
+    12,
+    24,
+    25
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2214242,
+   "koszul": 4,
+   "koszul_ns": 428233
+  },
+  {
+   "trial": 9,
+   "ids": [
+    54,
+    12,
+    24,
+    25
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2009998,
+   "koszul": 4,
+   "koszul_ns": 520017
+  },
+  {
+   "trial": 10,
+   "ids": [
+    28,
+    45,
+    55,
+    41
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1875963,
+   "koszul": 3,
+   "koszul_ns": 376785
+  },
+  {
+   "trial": 10,
+   "ids": [
+    28,
+    45,
+    55,
+    41
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1980574,
+   "koszul": 4,
+   "koszul_ns": 415497
+  },
+  {
+   "trial": 10,
+   "ids": [
+    28,
+    45,
+    55,
+    41
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1906842,
+   "koszul": 4,
+   "koszul_ns": 437412
+  },
+  {
+   "trial": 10,
+   "ids": [
+    28,
+    45,
+    55,
+    41
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1962253,
+   "koszul": 4,
+   "koszul_ns": 410882
+  },
+  {
+   "trial": 11,
+   "ids": [
+    34,
+    48,
+    21,
+    24
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1904382,
+   "koszul": 3,
+   "koszul_ns": 387776
+  },
+  {
+   "trial": 11,
+   "ids": [
+    34,
+    48,
+    21,
+    24
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1959541,
+   "koszul": 4,
+   "koszul_ns": 407250
+  },
+  {
+   "trial": 11,
+   "ids": [
+    34,
+    48,
+    21,
+    24
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2309791,
+   "koszul": 4,
+   "koszul_ns": 485214
+  },
+  {
+   "trial": 11,
+   "ids": [
+    34,
+    48,
+    21,
+    24
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1868173,
+   "koszul": 4,
+   "koszul_ns": 428879
+  },
+  {
+   "trial": 12,
+   "ids": [
+    47,
+    20,
+    48,
+    49
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2201552,
+   "koszul": 3,
+   "koszul_ns": 368836
+  },
+  {
+   "trial": 12,
+   "ids": [
+    47,
+    20,
+    48,
+    49
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2013241,
+   "koszul": 4,
+   "koszul_ns": 607061
+  },
+  {
+   "trial": 12,
+   "ids": [
+    47,
+    20,
+    48,
+    49
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2186823,
+   "koszul": 4,
+   "koszul_ns": 576206
+  },
+  {
+   "trial": 12,
+   "ids": [
+    47,
+    20,
+    48,
+    49
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2177629,
+   "koszul": 4,
+   "koszul_ns": 573653
+  },
+  {
+   "trial": 13,
+   "ids": [
+    38,
+    61,
+    12,
+    26
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1970454,
+   "koszul": 3,
+   "koszul_ns": 390767
+  },
+  {
+   "trial": 13,
+   "ids": [
+    38,
+    61,
+    12,
+    26
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1994461,
+   "koszul": 4,
+   "koszul_ns": 525593
+  },
+  {
+   "trial": 13,
+   "ids": [
+    38,
+    61,
+    12,
+    26
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2054138,
+   "koszul": 4,
+   "koszul_ns": 778460
+  },
+  {
+   "trial": 13,
+   "ids": [
+    38,
+    61,
+    12,
+    26
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2181780,
+   "koszul": 4,
+   "koszul_ns": 430042
+  },
+  {
+   "trial": 14,
+   "ids": [
+    18,
+    2,
+    28,
+    46
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2409169,
+   "koszul": 3,
+   "koszul_ns": 536049
+  },
+  {
+   "trial": 14,
+   "ids": [
+    18,
+    2,
+    28,
+    46
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 3194492,
+   "koszul": 4,
+   "koszul_ns": 616311
+  },
+  {
+   "trial": 14,
+   "ids": [
+    18,
+    2,
+    28,
+    46
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2813830,
+   "koszul": 4,
+   "koszul_ns": 491899
+  },
+  {
+   "trial": 14,
+   "ids": [
+    18,
+    2,
+    28,
+    46
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2431151,
+   "koszul": 4,
+   "koszul_ns": 508266
+  },
+  {
+   "trial": 15,
+   "ids": [
+    5,
+    33,
+    49,
+    53
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2120453,
+   "koszul": 3,
+   "koszul_ns": 423077
+  },
+  {
+   "trial": 15,
+   "ids": [
+    5,
+    33,
+    49,
+    53
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2193440,
+   "koszul": 4,
+   "koszul_ns": 427044
+  },
+  {
+   "trial": 15,
+   "ids": [
+    5,
+    33,
+    49,
+    53
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2005769,
+   "koszul": 4,
+   "koszul_ns": 512484
+  },
+  {
+   "trial": 15,
+   "ids": [
+    5,
+    33,
+    49,
+    53
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1876151,
+   "koszul": 4,
+   "koszul_ns": 528607
+  },
+  {
+   "trial": 16,
+   "ids": [
+    27,
+    50,
+    38,
+    42
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2392647,
+   "koszul": 3,
+   "koszul_ns": 554726
+  },
+  {
+   "trial": 16,
+   "ids": [
+    27,
+    50,
+    38,
+    42
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2227402,
+   "koszul": 4,
+   "koszul_ns": 435169
+  },
+  {
+   "trial": 16,
+   "ids": [
+    27,
+    50,
+    38,
+    42
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2221620,
+   "koszul": 4,
+   "koszul_ns": 460777
+  },
+  {
+   "trial": 16,
+   "ids": [
+    27,
+    50,
+    38,
+    42
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1942112,
+   "koszul": 4,
+   "koszul_ns": 400584
+  },
+  {
+   "trial": 17,
+   "ids": [
+    52,
+    11,
+    59,
+    15
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 1968637,
+   "koszul": 3,
+   "koszul_ns": 407958
+  },
+  {
+   "trial": 17,
+   "ids": [
+    52,
+    11,
+    59,
+    15
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1935791,
+   "koszul": 4,
+   "koszul_ns": 406596
+  },
+  {
+   "trial": 17,
+   "ids": [
+    52,
+    11,
+    59,
+    15
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2211202,
+   "koszul": 4,
+   "koszul_ns": 435116
+  },
+  {
+   "trial": 17,
+   "ids": [
+    52,
+    11,
+    59,
+    15
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2193226,
+   "koszul": 4,
+   "koszul_ns": 3614899
+  },
+  {
+   "trial": 18,
+   "ids": [
+    48,
+    25,
+    33,
+    14
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2299687,
+   "koszul": 3,
+   "koszul_ns": 390246
+  },
+  {
+   "trial": 18,
+   "ids": [
+    48,
+    25,
+    33,
+    14
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 2355933,
+   "koszul": 4,
+   "koszul_ns": 464000
+  },
+  {
+   "trial": 18,
+   "ids": [
+    48,
+    25,
+    33,
+    14
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 1984414,
+   "koszul": 4,
+   "koszul_ns": 466706
+  },
+  {
+   "trial": 18,
+   "ids": [
+    48,
+    25,
+    33,
+    14
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 1976948,
+   "koszul": 4,
+   "koszul_ns": 420633
+  },
+  {
+   "trial": 19,
+   "ids": [
+    45,
+    30,
+    19,
+    41
+   ],
+   "kind": "positive",
+   "flat": 3,
+   "flat_ns": 2052974,
+   "koszul": 3,
+   "koszul_ns": 410564
+  },
+  {
+   "trial": 19,
+   "ids": [
+    45,
+    30,
+    19,
+    41
+   ],
+   "kind": "underbudget",
+   "flat": 4,
+   "flat_ns": 1973039,
+   "koszul": 4,
+   "koszul_ns": 582231
+  },
+  {
+   "trial": 19,
+   "ids": [
+    45,
+    30,
+    19,
+    41
+   ],
+   "kind": "doubled",
+   "flat": 4,
+   "flat_ns": 2347446,
+   "koszul": 4,
+   "koszul_ns": 446478
+  },
+  {
+   "trial": 19,
+   "ids": [
+    45,
+    30,
+    19,
+    41
+   ],
+   "kind": "within",
+   "flat": 3,
+   "flat_ns": 2000514,
+   "koszul": 4,
+   "koszul_ns": 430936
+  }
+ ]
+}
