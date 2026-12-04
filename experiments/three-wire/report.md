@@ -23,19 +23,46 @@ $$R(D(N)^{\otimes3})=21N^3+R(M_N^{\oplus6}).$$
 
 For $N=2$ the last six tensors multiply elements in the direct-product algebra $M_2(F)^6$. Its dimension is 24 and it has six maximal two-sided ideals. The Alder–Strassen bound gives at least $2(24)-6=42$ scalar products, attained by six copies of Strassen's seven-product formula. Hence the first three binary powers have **exact ranks 6, 36 and 210**, versus 216 for threefold expansion of the one-copy formula. The verifier expands all 64 coefficients of the seven-product identity over the integers and enumerates every branch word. Here scalar multiplications are counted in bilinear algorithms and linear maps are free. Tensor powers couple inputs across factors and differ from a batch of three independent calls. For any $N\ge2$, using Strassen on disjoint two-by-two-by-two index blocks inside each square product saves at least $6\lfloor N/2\rfloor^3$ products at power three. This finite conclusion uses classical results and is independent of the recent exponent claims. [Alder and Strassen](https://www.sciencedirect.com/science/article/pii/0304397581900700) · [Strassen’s construction](https://doi.org/10.1007/BF02165411)
 
-**Ternary and larger.** Sort the exponents $a\ge b\ge c$. Two shapes from the release suffice. The square gives $a+b+c\le9/4$, and the rectangle $(28,21,12)$ gives $28a+21b+12c\le49$. With $1\ge a\ge b\ge c\ge0$, the resulting polytope has seven vertices. The convex function $3^a+3^b+3^c$ takes value 7 at $(1,1,0)$ and less than 6.979 at the other six. The verifier enumerates the vertices with fractions and bounds exponentials using rational Taylor remainders. A matrix flattening attains 7. For $N\ge3$, write $t_i=3^{a_i}$ and $p=\log_3 N\ge1$. Convexity on $[1,3]$ gives $t_i^p\le1+(t_i-1)(N-1)/2$. Summing gives $2N+1$, again attained by a flattening.
+## An analytic formula for equal widths
 
-**Binary.** Write $H(p)=-\sum_i p_i\log p_i$ for a probability vector, with natural logarithms. The variational identity for log-sum-exp bounds $\log\widetilde R(D(2))$ above by the maximum of $H(p)+(\log2)h(p)$. For $x\ge y\ge z>0$ the rectangular formula is
+Zhou’s December 2 preprint characterizes the full three-site edge-weight region by a positive semidefinite matrix constraint in Theorem 4.20. That theorem already gives a finite-dimensional optimization for any direct sum of wires. Below we evaluate the exponential objective for these integer-width sums, working directly from the released rectangular exponent. [Zhou, Theorem 4.20](https://arxiv.org/html/2611.38525v2#S4)
 
-$$h(x,y,z)=x+y+\frac{[\max(0,(x+y)z-xy)]^2}{4xyz}.$$
+For integer $N\ge1$, the answer is $\max(2N+1,3N^{3/4})$. The first term is a matrix flattening. For the second, choose a spectral point attaining the square multiplication tensor's asymptotic rank. Its wire exponents sum to $9/4$, so the arithmetic–geometric mean inequality gives a sum of at least $3N^{3/4}$.
 
-When the last term vanishes, the exponential objective is at most $2+2+1=5$. The balanced point $(1/3,1/3,1/3)$ gives $3\cdot2^{3/4}$. For the neighborhood $0.28\le p_i\le0.39$, put $v_i=p_i-1/3$ and $S=\sum v_i^2$. The branch is active there. The entropy Hessian gives $H(p)\le\log3-S/(2\cdot0.39)$. On this branch $h=1/2+(xy/z+yz/x+zx/y)/4$. Expanding each quotient at $1/3$ leaves terms $(v_i-v_k)(v_j-v_k)/p_k$. The numerators sum to $3S/2$, their absolute values sum to at most $3S$, and $|1/p_k-3|\le4/7$. Hence $h\le3/4+(9/2+12/7)S/4$. The entropy loss dominates the latter gain after multiplication by $\log2<0.7$.
+To prove the reverse inequality, let $x\ge y\ge z>0$ denote rectangular dimension exponents. The released formula has an angular representation
 
-On the rest of the simplex the verifier uses entropy tangents and coordinatewise monotonicity of the rectangular exponent to cover whole boxes. It bounds logarithms with rational series remainders. The recursion terminates at depth nine with 862 leaves, including 139 discarded boxes outside the sorted simplex and 40 covered by the balanced-neighborhood proof. For a matching **lower bound**, a spectral point attaining the square tensor’s asymptotic rank has three binary wire values with product $2^{9/4}$. Their sum is at least $3\cdot2^{3/4}$ by arithmetic–geometric mean.
+$$
+h(x,y,z)=x+y+\frac{[\max(0,(x+y)z-xy)]^2}{4xyz}
+=\max_{A+B+C=\pi}\frac{x(1+\cos A)+y(1+\cos B)+z(1+\cos C)}{2},
+$$
+
+where the angles are nonnegative. To verify it, fix $A$ and maximize $y\cos B+z\cos C$ with $B+C=\pi-A$. The two sine and cosine coefficients give amplitude $\sqrt{y^2+z^2-2yz\cos A}$, attained on the allowed arc (the endpoint derivatives point inward). Maximize $xu+\sqrt{y^2+z^2-2yz u}$ for $-1\le u=\cos A\le1$. The concave function attains its maximum at $u=1$ if $yz/x\le y-z$, and otherwise where the square root equals $yz/x$. Substitution gives the displayed branches. Zero weights follow by continuity.
+
+For probability weights $p$, write $H(p)=-\sum_i p_i\log p_i$. The log-sum-exp identity and $p\cdot a\le h(p)$ give, for $t=(\log N)/2$,
+
+$$
+\log\sum_i N^{a_i}\le \max_p\{H(p)+(\log N)h(p)\}
+=\log\left(\sqrt N\max_{A+B+C=\pi}\sum_{\theta\in(A,B,C)}e^{t\cos\theta}\right).
+$$
+
+The equality interchanges two maxima over compact domains and uses the same entropy identity in reverse. For $t>0$ the boundary maximum is $2e^t+e^{-t}$, attained at $(0,0,\pi)$. At an interior stationary point the three values $\sin\theta\,e^{t\cos\theta}$ agree. This function increases and then decreases on $(0,\pi)$, since $\cos\theta-t\sin^2\theta$ changes sign once. At least two angles are equal.
+
+Let $u$ be the cosine of a repeated angle, so $0<u<1$. Along these isosceles triples the objective is $2e^{tu}+e^{t(1-2u^2)}$. Its derivative has the sign of
+$F(u)=t(2u-1)(u+1)-\log(2u)$. This is strictly convex, with $F(1/2)=0$ and $F'(1/2)=3t-2$. For $t\le2/3$, any additional root is a local minimum along the curve. For $t>2/3$, any additional root has $u<1/2$. Splitting the equal angles by opposite increments gives positive second variation since $t(1-u^2)>1/2>u$. Thus the only possible maxima are the boundary and the equilateral triple. Their values after the factor $\sqrt N$ are $2N+1$ and $3N^{3/4}$. For $N=1$ the formula is immediate. For integer widths the second term wins only at two. The first exceeds it at three, and their difference is increasing for $N\ge3$.
+
+## Different widths
+
+Let $D(x,y,z)$ be the direct sum of three wires with sorted positive integer widths $x\ge y\ge z$. Its one-copy rank is $x+y+z$ by the projection argument above. Its **asymptotic rank is $x+y+1$ for every triple except $(2,2,2)$**. This is the flattening at the common endpoint of the two largest wires. To prove the upper bound, it suffices to maximize $x^a+y^b+z^c$ on an outer bound with $1\ge a\ge b\ge c\ge0$. Pairing larger widths with larger exponents can only increase the objective, since $N^t-M^t$ increases with $t$ for $N\ge M\ge1$.
+
+If $z=1$, the basis expansion attains the flattening. If $z\ge3$, start at $(z,z,z)$, where the equal-width formula gives $2z+1$. Increasing a width from $M$ to $N$ adds at most $N-M$ at any spectral point, since $0\le a_i\le1$. It remains to settle the base $(3,2,2)$ and increase either of its larger widths. The rectangular shapes $(28,21,12)$ and $(3,1,1)$ give
+
+$$28a+21b+12c\le49,\qquad 3a+b+c\le49/12.$$
+
+Together with the ordering, these inequalities define a polytope with seven vertices. At $(1,1,0)$ the objective $3^a+2^b+2^c$ is six. The other six vertices each give less than $5.997$, as the verifier checks by exact rational bounds. Convexity gives the desired upper bound over the whole polytope.
 
 ## What depends on the new release?
 
-Five rectangular bounds already available in 2024 give $\widetilde R(D(4))=9$. The verifier checks all 13 vertices of that older outer bound. The convexity argument then covers $N\ge4$. The two small widths are the interesting cases. For example, the ternary value 7 would itself imply $\omega\le3\log_3(7/3)\approx2.314$ by applying the balanced lower bound to three ternary wires. We have not established priority for these exact specializations. [Williams, Xu, Xu and Zhou, Table 1](https://arxiv.org/pdf/2307.07970#page=3)
+Five rectangular bounds already available in 2024 give $\widetilde R(D(4))=9$. Those bounds also give $\widetilde R(D(3,3,2))=7$. The verifier checks all 13 vertices of that older outer bound for each case. For $N\ge4$, the secant bound $s^{\log_4 N}\le1+(s-1)(N-1)/3$ on $1\le s\le4$ transfers the equal-width result. The two small widths are the interesting cases. For example, the ternary value 7 would itself imply $\omega\le3\log_3(7/3)\approx2.314$ by applying the balanced lower bound to three ternary wires. We have not established priority for these exact specializations. [Williams, Xu, Xu and Zhou, Table 1](https://arxiv.org/pdf/2307.07970#page=3)
 
 There is a proof limitation specific to the binary value. At $a_0=(3/4,3/4,3/4)$ every normalized nonuniform rectangular direction $p$ has strict slack. On the flat branch $z\le1/5$ gives $h(p)\ge4/5$. On the active branch $xy/z+yz/x+zx/y\ge1$, with equality only at the balanced point, by pairwise arithmetic–geometric mean. Only the square direction is tight. Given any finite list of exact rectangular inequalities, $(3/4+\epsilon,3/4,3/4-\epsilon)$ still passes all of them for sufficiently small positive $\epsilon$, yet its binary objective exceeds the true value. This explains why sampling finitely many shapes can certify the ternary value and cannot certify the binary value by the same method.
 

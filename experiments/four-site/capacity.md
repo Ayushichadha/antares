@@ -11,7 +11,7 @@ Start with $m$ horizontal branches of width two and one vertical branch of width
 | 5 | 6 | 10 |
 | Integer $d\ge3$ | $\lceil(d^2-1)/4\rceil$ | $d(d-1)/2$ |
 
-Thus even optimizing the geometric test over every placement in every real Hilbert space can undercount the branches needed for this finite conversion by a factor approaching two. The construction below gives the actual maps. At width three the optimal asymptotic rate is one, although equal finite powers cannot convert even with a finite catalyst returned exactly. The final section proves both statements.
+Thus even optimizing the geometric test over every placement in every real Hilbert space can undercount the branches needed for this finite conversion by a factor approaching two. The construction below gives the actual maps. At width three the optimal asymptotic rate is one, although equal finite powers cannot convert even with a finite catalyst returned exactly. The section on tensor powers proves both statements. With nonnegative maps the rate drops to 0.883989… and the maximum widths for the first five powers are 1, 4, 11, 26 and 80.
 
 ## Exact construction cost over any field
 
@@ -73,3 +73,5 @@ $$\operatorname{rank}_{A|D}(L_\lambda)\operatorname{rank}_{C|B}(R_\lambda)\opera
 This bound is independent of $n$. If any finite $K$ worked for any positive $n$, the returned $K$ could be reused on successive groups of $n$ inputs. The required rank $4^{mn}$ would then exceed this fixed bound. This proves the obstruction.
 
 Classical GHZ-to-W results already distinguish asymptotic rates from exact catalytic conversion. In this matching example, every singleton support drops from seven dimensions to three. One saturated two-versus-two cut forces an identity that fails on a second cut. Priority for this specific example remains unverified. [Vrana and Christandl](https://arxiv.org/abs/1310.3244)
+
+Entrywise nonnegative maps have a smaller asymptotic rate. An explicit finite signed construction exceeds that ceiling, and the same separation persists under approximation. [Cancellation, finite constructions and exact error bounds](routing.md)

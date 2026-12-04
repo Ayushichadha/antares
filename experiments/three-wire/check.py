@@ -30,54 +30,11 @@ def log_interval(v):
     return low + min(power * l2, power * h2), high + max(power * l2, power * h2)
 
 
-@cache
-def entropy_upper(lo, hi):
-    # Tangent to -p log p at a dyadic midpoint. Even at lo=0 this is finite.
-    m = (lo + hi) / 2
-    if not m:
-        return Q(0)
-    log_m, _ = log_interval(m)
-    return m + max(lo * (-1 - log_m), hi * (-1 - log_m))
-
-
 def exponent(values):
     x, y, z = sorted(values, reverse=True)
     if not z:
         return x + y
     return x + y + max(Q(0), (x + y) * z - x * y) ** 2 / (4 * x * y * z)
-
-
-def binary_certificate():
-    counts = Counter()
-    threshold = log_interval(Q(3))[0] + Q(3, 4) * log_interval(Q(2))[0]
-    stack = [(Q(0), Q(0), Q(1), 0)]
-    depth = 0
-    while stack:
-        x, y, step, level = stack.pop()
-        depth = max(depth, level)
-        X, Y = x + step, y + step
-        z, Z = max(Q(0), 1 - X - Y), min(Q(1), 1 - x - y)
-        if x + y > 1 or X < y or Y < z:
-            counts["outside"] += 1
-            continue
-        if min(x, y, z) >= Q(28, 100) and max(X, Y, Z) <= Q(39, 100):
-            counts["balanced"] += 1
-            continue
-        # Restrict to x>=y>=z. Here the flat branch is z <= xy/(x+y).
-        if Z * (x + y) <= x * y and x + y > 0:
-            counts["flat"] += 1
-            continue
-        upper = sum(entropy_upper(a, b) for a, b in ((x, X), (y, Y), (z, Z)))
-        upper += exponent((X, Y, Z)) * log_interval(Q(2))[1]
-        if upper < threshold:
-            counts["strict"] += 1
-            continue
-        assert level < 20
-        h = step / 2
-        stack.extend(
-            (x + i * h, y + j * h, h, level + 1) for i in range(2) for j in range(2)
-        )
-    return dict(leaf_cells=dict(counts), maximum_level=depth)
 
 
 def determinant(rows):
@@ -102,21 +59,21 @@ def vertices(constraints):
 
 
 def exp_upper(t):
-    # Taylor remainder bounded by a geometric tail, t <= log(3) + tiny slack.
+    # Taylor remainder bounded by a geometric tail, t <= log(4) + a rational rounding allowance.
     assert 0 <= t < 2
     return sum(t**i / factorial(i) for i in range(17)) + t**17 / factorial(17) / (
         1 - t / 18
     )
 
 
-def check_polytope(base, shape_bounds, vertex_count, runner_up_bound):
+def check_polytope(widths, shape_bounds, vertex_count, runner_up_bound):
     ordering = [((1, 0, 0), 1), ((0, 0, -1), 0), ((-1, 1, 0), 0), ((0, -1, 1), 0)]
     points = vertices(ordering + shape_bounds)
     assert len(points) == vertex_count and (1, 1, 0) in points
-    upper_log = log_interval(Q(base))[1]
+    upper_logs = [log_interval(Q(width))[1] for width in widths]
     for point in points - {(1, 1, 0)}:
-        assert sum(exp_upper(x * upper_log) for x in point) < runner_up_bound
-    print(f"Base {base}: verified {vertex_count} vertices, maximum {2 * base + 1}.")
+        assert sum(exp_upper(x * log_n) for x, log_n in zip(point, upper_logs)) < runner_up_bound
+    print(f"Widths {widths}: verified {vertex_count} vertices, maximum {sum(widths[:2]) + 1}.")
 
 
 def check_strassen():
@@ -201,14 +158,13 @@ if __name__ == "__main__":
         ((28, 21, 12), Q(49)),
         ((3, 2, 2), Q(16, 3)),
         ((4, 2, 0), Q(6)),
+        ((3, 1, 1), Q(49, 12)),
     ]:
         assert all(exponent(tuple(map(Q, p))) == expected for p in permutations(shape))
     check_binary_powers()
     check_fourth_power()
-    result = binary_certificate()
-    assert sum(result["leaf_cells"].values()) == 862
-    print("Binary entropy bound:", result)
-    check_polytope(3, [((1, 1, 1), Q(9, 4)), ((28, 21, 12), 49)], 7, Q("6.979"))
+    mixed_bounds = [((28, 21, 12), 49), ((3, 1, 1), Q(49, 12))]
+    check_polytope((3, 2, 2), mixed_bounds, 7, Q("5.997"))
     historical_bounds = [
         ((1, 1, Q(".32")), 2),
         ((1, 1, Q(".5")), Q("2.042994")),
@@ -216,4 +172,5 @@ if __name__ == "__main__":
         ((2, 1, 1), Q("3.250385")),
         ((Q("1.2"), 1, 1), Q("2.535063")),
     ]
-    check_polytope(4, historical_bounds, 13, Q("8.997"))
+    check_polytope((3, 3, 2), historical_bounds, 13, Q("6.939"))
+    check_polytope((4, 4, 4), historical_bounds, 13, Q("8.997"))

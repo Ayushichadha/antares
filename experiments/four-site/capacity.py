@@ -127,14 +127,19 @@ def check_two_copy_protocol():
     branches = list(product([None, (0, 1)], [None, (0, 1), (0, 2), (1, 2)]))
     used = Counter(sum(x is not None for x in branch) for branch in branches)
     assert used == {0: 1, 1: 4, 2: 3}
+    off_target_negative_mass = 0
     for labels in product(range(6), repeat=4):
         binary, ternary = zip(*(divmod(x, 3) for x in labels))
-        coefficient = sum(
+        contributions = [
             matching_coefficient(binary, first) * matching_coefficient(ternary, second)
             for first, second in branches
-        )
+        ]
         a, b, c, d = labels
-        assert coefficient == int(a == c and b == d)
+        on_target = a == c and b == d
+        assert sum(contributions) == int(on_target)
+        if not on_target:
+            off_target_negative_mass += sum(-x for x in contributions if x < 0)
+    assert off_target_negative_mass == 66
     print("Two copies produce width six: all 1,296 tensor entries verified.")
     deficits = {n: 3**n - isqrt(9**n - comb(2**n, 2)) for n in (2, 8, 12, 20)}
     assert deficits == {2: 1, 8: 3, 12: 8, 20: 79}
