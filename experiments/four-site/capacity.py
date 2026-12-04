@@ -4,6 +4,7 @@ from collections import Counter
 from fractions import Fraction as F
 from functools import cache
 from itertools import combinations, product
+from math import comb, isqrt
 
 
 def verify_construction(d, k):
@@ -111,7 +112,36 @@ def prove(a0, a1, b0, b1, depth=0):
     return sum(n for n, _ in visits), max(level for _, level in visits)
 
 
+def matching_coefficient(labels, pair):
+    a, b, c, d = labels
+    if pair is None:
+        return int(a == d and b == c)
+    reverse = tuple(reversed(pair))
+    left = int((a, b) == pair) - int((a, b) == reverse)
+    right = int((c, d) == pair) - int((c, d) == reverse)
+    return left * right
+
+
+def check_two_copy_protocol():
+    # None is a V wire pair. Each unordered label pair is one H2 correction.
+    branches = list(product([None, (0, 1)], [None, (0, 1), (0, 2), (1, 2)]))
+    used = Counter(sum(x is not None for x in branch) for branch in branches)
+    assert used == {0: 1, 1: 4, 2: 3}
+    for labels in product(range(6), repeat=4):
+        binary, ternary = zip(*(divmod(x, 3) for x in labels))
+        coefficient = sum(
+            matching_coefficient(binary, first) * matching_coefficient(ternary, second)
+            for first, second in branches
+        )
+        a, b, c, d = labels
+        assert coefficient == int(a == c and b == d)
+    print("Two copies produce width six: all 1,296 tensor entries verified.")
+    deficits = {n: 3**n - isqrt(9**n - comb(2**n, 2)) for n in (2, 8, 12, 20)}
+    assert deficits == {2: 1, 8: 3, 12: 8, 20: 79}
+
+
 if __name__ == "__main__":
+    check_two_copy_protocol()
     for width in range(1, 13):
         for vertical_width in range(width + 3):
             verify_construction(width, vertical_width)

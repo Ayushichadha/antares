@@ -171,19 +171,26 @@ def check_fourth_power():
             repeated = next(edge for edge in word if word.count(edge) == 2)
             orientations[repeated] += 1
     assert easy_words == 45 and all(orientations[edge] == 12 for edge in range(3))
-    # Identify the common 2-by-2 operand and concatenate the column groups.
-    entries = set()
-    offset = 0
-    for width in [4] * 12 + [2] * 24:
-        for i, j, k in product(range(2), range(2), range(width)):
-            entries.add(((i, j), (j, k + offset), (i, k + offset)))
-        offset += width
-    assert offset == 96
-    assert entries == {
-        ((i, j), (j, k), (i, k))
-        for i, j, k in product(range(2), range(2), range(offset))
-    }
-    assert easy_words * 16 + 24 * 4 + 7 * offset // 2 == 1152
+    # The two short-edge halves share b and have independent a,c coordinates.
+    halves = [
+        {((i, j), (j, k), (k, i)) for j, k in product(range(2), range(4))}
+        for i in range(2)
+    ]
+    for half in halves:
+        assert (
+            len(half)
+            == len({b for a, b, c in half})
+            == len({(a, c) for a, b, c in half})
+            == 8
+        )
+    for axis in (0, 2):
+        assert {p[axis] for p in halves[0]}.isdisjoint({p[axis] for p in halves[1]})
+    assert len({c for a, b, c in halves[1]}) == 4
+    assert {b for a, b, c in halves[0]} == {b for a, b, c in halves[1]}
+    retained = max(orientations.values())
+    removed = sum(orientations.values()) - retained
+    assert easy_words * 16 + removed * 12 + (7 * (4 * retained)) // 2 == 1176
+    assert easy_words * 16 + 35 * 12 + 14 == 1154
     assert easy_words * 16 + 14 * sum(orientations.values()) == 1224
     print("Fourth-power reduction verified: 45 peeled blocks and 36 rectangles.")
 

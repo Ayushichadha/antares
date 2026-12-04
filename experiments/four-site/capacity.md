@@ -11,7 +11,7 @@ Start with $m$ horizontal branches of width two and one vertical branch of width
 | 5 | 6 | 10 |
 | Integer $d\ge3$ | $\lceil(d^2-1)/4\rceil$ | $d(d-1)/2$ |
 
-Thus even optimizing the geometric test over every placement in every real Hilbert space can undercount the branches needed for this finite conversion by a factor approaching two. The construction below gives the actual maps. Whether the width-three example admits an asymptotic restriction is open in this study.
+Thus even optimizing the geometric test over every placement in every real Hilbert space can undercount the branches needed for this finite conversion by a factor approaching two. The construction below gives the actual maps. At width three the optimal asymptotic rate is one, although equal finite powers cannot convert even with a finite catalyst returned exactly. The final section proves both statements.
 
 ## Exact construction cost over any field
 
@@ -43,3 +43,33 @@ Put $u=2-c$ and let $s=2-a$ when $a\ge15/8$, or $s=2-b$ when $b\ge15/8$. The oth
 On the remaining closed square $0\le a,b\le15/8$, put $v=2-b$ and $t=d^{-v}$. It suffices to prove $t^{u/v}-t\le (2/9)2^a$ uniformly for $0\le t\le1$. The linked verifier covers this square with 108 rational rectangles. On each it bounds $c$ above using the inequalities just derived and rounds $u/v$ down to $r=p/256$. For $0<r<1$, the maximum of $t^r-t$ is $(1-r)r^{r/(1-r)}$. Raising both sides to an integer power checks the comparison using fractions. The endpoint and nonpositive cases are handled directly. Thus a finite calculation proves the bound simultaneously for every placement and every $d\ge3$. A second implementation checked the middle region on 14,400 fixed rectangles with 256 intervals in $t$.
 
 Run `python experiments/four-site/capacity.py` from the repository root. It also constructs all target entries over the integers through width 12 and exhausts the 262,144 binary matrix pairs at width three. [Verifier](capacity.py) · [Earlier example in which a square detects an obstruction](report.md)
+
+## Width three under tensor powers
+
+Let $S=H_2\oplus H_2\oplus V_3$ and $T=X_3$. Over every field, the supremum of achievable output copies per input copy is **one**, using exact local linear maps and allowing a sublinear loss of copies. For **every** positive integer $n$ and nonzero finite-dimensional auxiliary tensor $K$, the exact conversion $S^{\otimes n}\otimes K\to T^{\otimes n}\otimes K$ is impossible. Here a catalyst is returned exactly and uncorrelated with the output. These assertions concern algebraic restriction.
+
+**Rate.** Fix an arbitrary normalized tensor spectral point. Its binary wire log-values are pseudodistances in $[0,1]$ since a shared binary label restricts to each wire. The framework's curvature theorem embeds the quotient metric in a CAT(0) space, where Ptolemy holds. Thus the preceding inequality $c\le\min(2,1+z)$ with $z=(a^2+b^2)/4$ applies to *every* spectral point. At these points the respective source and target values are $2\cdot2^a+3^b$ and $3^c$. The bounds
+
+$$2\cdot2^a\ge2+\tfrac32a^2,\qquad 3^b\ge1+\tfrac32b^2$$
+
+show that the source value is at least $3+6z$. For the first inequality, $(e^x-1)/x^2$ decreases on $(0,\log4]$. Its derivative has the sign of $e^x(x-2)+2$, which decreases then increases and is still negative at $\log4$. Use equality at $a=2$. For the second, the exponential series and $x+x^3/6\ge2x^2/\sqrt6$ give $e^x\ge1+(1/2+2/\sqrt6)x^2$ for $x\ge0$. Now $\log3=2\operatorname{artanh}(1/2)>13/12$. For $0\le z\le1$, convexity bounds $3^{1+z}$ by the chord $3+6z$. For $z\ge1$, $3^c\le9\le3+6z$. Hence every spectral point passes.
+
+For each integer $k\ge2$ all spectral points strictly prefer $S^{\otimes k}$ to $T^{\otimes(k-1)}$, since the source value is at least three. Strict spectral comparison supplies a constant number of direct-sum copies of $S^{\otimes kn}$ sufficient for $T^{\otimes(k-1)n}$ for every $n$. A fixed number of extra source copies supplies that label by projecting each of its three branches to a scalar. Letting $k$ grow gives rate at least one. The $AD|CB$ cut has rank nine on both tensors and caps the rate at one. This existence proof accepts the upstream curvature and comparison theorems. It does not specify efficient maps or a finite convergence rate. [Geometry paper, Lemma 2.2 and Theorem 4.3](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) · [Ptolemy in CAT(0) spaces](https://arxiv.org/abs/0705.1042)
+
+**Finite deficit.** Suppose $S^{\otimes n}$ produces a crossed matching $X_b$. Across $AD|CB$ its target matrix is $I_{b^2}$. A word taking the first horizontal branch in all $n$ slots is $H_q$, with $q=2^n$. Its image $P$ is a twisted swap on this cut, exactly the operator analyzed above with the two side matchings interchanged. Its fixed space has dimension at most $q(q+1)/2$. All remaining words together have cut-rank budget $9^n-q^2$. Consequently
+
+$$ b^2-q(q+1)/2\le\operatorname{rank}(I-P)\le9^n-q^2,\qquad b^2\le9^n-\binom{2^n}{2}.$$
+
+At 20 copies the output wire width must fall at least 79 below $3^{20}$. Even a single copy admits a simpler obstruction in the target dimensions. On $AD$, each horizontal branch supplies a product of two subspaces of dimensions at most two. If both branches supply four dimensions, their products intersect, since two planes in three dimensions have a common line at each site. The vertical branch adds at most one dimension. The output flattening rank is therefore at most eight. Matrix minors also rule out a one-copy border restriction.
+
+**An explicit two-copy construction.** Two source copies can already supply $X_6$. The product $(H_2\oplus V_2)\otimes(3H_2\oplus V_3)$ fits inside $S^{\otimes2}$. It uses three of the four horizontal–horizontal branches, all four mixed branches and the single vertical–vertical branch. Project the vertical labels down where necessary and permute local factors to align the matchings. The finite construction above converts the two factors to $X_2$ and $X_3$ respectively. The verifier expands all 1,296 entries of the resulting $X_6$ over the integers. Together with the deficit bound, this places the largest two-copy width between six and eight.
+
+**Catalysts.** Write the $AD|CB$ matrix of $K$ as $LR$ of rank $r>0$ with inner dimension $r$, and choose $J$ with $KJK=K$. At exponent $n$ let $Z=I_{9^n}\otimes K$ be the target flattening and $G=I_{9^n}\otimes J$, so $ZGZ=Z$. Factor each restricted source branch through its original cut rank as $E_iD_i$. Concatenation gives $Z=ED$ with inner dimension exactly $9^n r=\operatorname{rank}Z$. Thus $E$ has full column rank and $D$ full row rank. Canceling in $EDGED=ED$ yields $DGE=I$ and in particular $D_iGE_i=I$ on every branch.
+
+Choose the all-horizontal word above, and choose the same single catalyst bond index $\lambda$ at both ends of its factorization. The identity on this block pairs its open AB labels $i,i'$ and CD labels $j,j'$. Across $AC|BD$ its entries $\delta_{ii'}\delta_{jj'}$ have rank $q^2$ on row indices $(i,j')$ and column indices $(i',j)$. In the expression $D_iGE_i$, both wires of the target identity are internal to the sides of this cut, and every local map acts at just one site. Only the fixed catalyst tensors $L_\lambda$, $R_\lambda$ and $J$ cross. Expanding each across this cut therefore bounds the same rank by
+
+$$\operatorname{rank}_{A|D}(L_\lambda)\operatorname{rank}_{C|B}(R_\lambda)\operatorname{rank}_{AC|BD}(J).$$
+
+This bound is independent of $n$. If any finite $K$ worked for any positive $n$, the returned $K$ could be reused on successive groups of $n$ inputs. The required rank $4^{mn}$ would then exceed this fixed bound. This proves the obstruction.
+
+Classical GHZ-to-W results already distinguish asymptotic rates from exact catalytic conversion. In this matching example, every singleton support drops from seven dimensions to three. One saturated two-versus-two cut forces an identity that fails on a second cut. Priority for this specific example remains unverified. [Vrana and Christandl](https://arxiv.org/abs/1310.3244)
