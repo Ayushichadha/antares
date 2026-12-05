@@ -1,10 +1,12 @@
 """Check finite matching constructions, binary lower bounds, and the uniform Euclidean bound."""
 
+import json
 from collections import Counter
 from fractions import Fraction as F
 from functools import cache
 from itertools import combinations, product
 from math import comb, isqrt
+from pathlib import Path
 
 
 def verify_construction(d, k):
@@ -14,17 +16,27 @@ def verify_construction(d, k):
     for i, j in product(range(s), repeat=2):
         tensor[i, j, j, i] += 1
     terms = 0
+    absolute_mass = s**2
+    negative_mass = 0
     for i, j in combinations(range(s), 2):
         # Independent alternating vectors at AB and at CD.
         for a, b, sign_ab in ((i, j, 1), (j, i, -1)):
             for c, e, sign_cd in ((i, j, 1), (j, i, -1)):
-                tensor[a, b, c, e] += sign_ab * sign_cd
+                weight = sign_ab * sign_cd
+                tensor[a, b, c, e] += weight
+                absolute_mass += abs(weight)
+                if weight < 0:
+                    assert (a, b) != (c, e)
+                    negative_mass += -weight
         terms += 1
     for i, j in product(range(d), repeat=2):
         if max(i, j) >= s:
             tensor[i, j, i, j] += 1
+            absolute_mass += 1
             terms += 1
     assert terms == d * d - s * (s + 1) // 2
+    assert negative_mass == s * (s - 1)
+    assert absolute_mass == d**2 + 2 * negative_mass
     target = Counter({(i, j, i, j): 1 for i, j in product(range(d), repeat=2)})
     assert tensor == target  # Counter equality treats missing entries as zero.
     return terms
@@ -122,11 +134,50 @@ def matching_coefficient(labels, pair):
     return left * right
 
 
+def check_seventh_label_obstruction(branches):
+    # Each B probe is a legacy output coordinate. D probes are products of
+    # the two slot vectors, so each active word leaves a rank-one AC matrix.
+    sizes = (2, 3)
+    labels = list(product(range(2), range(3)))
+    for y in labels:
+        active = [
+            branch for branch in branches
+            if all(tag is None or coord in tag for tag, coord in zip(branch, y))
+        ]
+        assert len(active) == 6
+        probes = {}
+        for u, v in labels:
+            supports = ({y[0], u}, {y[1], v})
+            probe = [int(a in supports[0] and b in supports[1]) for a, b in labels]
+            assert probe[labels.index(y)] == 1
+            probes[u, v] = probe
+            # The slot maps are signed partial injections supported on the
+            # indicated pair (or every retained label on a vertical wire).
+            live_at_d = sum(
+                all(support.intersection(range(size) if tag is None else tag)
+                    for support, tag, size in zip(supports, branch, sizes))
+                for branch in active
+            )
+            assert live_at_d == 6
+        # Subtract the center coordinate in either slot to recover the units.
+        # This certifies spanning over every field, including characteristic two.
+        for u, v in labels:
+            left = [(u, 1)] if u == y[0] else [(u, 1), (y[0], -1)]
+            right = [(v, 1)] if v == y[1] else [(v, 1), (y[1], -1)]
+            recovered = [
+                sum(s * t * probes[a, b][i] for a, s in left for b, t in right)
+                for i in range(6)
+            ]
+            assert recovered == [int(pair == (u, v)) for pair in labels]
+    print("Seven-label obstruction: six live words and a spanning D basis for each B probe.")
+
+
 def check_two_copy_protocol():
     # None is a V wire pair. Each unordered label pair is one H2 correction.
     branches = list(product([None, (0, 1)], [None, (0, 1), (0, 2), (1, 2)]))
     used = Counter(sum(x is not None for x in branch) for branch in branches)
     assert used == {0: 1, 1: 4, 2: 3}
+    check_seventh_label_obstruction(branches)
     off_target_negative_mass = 0
     for labels in product(range(6), repeat=4):
         binary, ternary = zip(*(divmod(x, 3) for x in labels))
@@ -145,8 +196,43 @@ def check_two_copy_protocol():
     assert deficits == {2: 1, 8: 3, 12: 8, 20: 79}
 
 
+def check_seven_label_maps():
+    path = Path(__file__).with_name("seven-label-maps.json")
+    certificate = json.loads(path.read_text())
+    denominator = certificate["denominator"]
+    maps = certificate["numerators"]
+    assert denominator > 0 and len(maps) == 4
+    assert all(len(site) == 7 and all(len(row) == 49 for row in site) for site in maps)
+
+    # At each site concatenate the nine two-slot word spaces in this order.
+    horizontal = [(i, i, j, j) for i, j in product(range(2), repeat=2)]
+    vertical = [(i, j, j, i) for i, j in product(range(3), repeat=2)]
+    slots = [(2, horizontal), (2, horizontal), (3, vertical)]
+    terms = []
+    offset = 0
+    for (p, first), (q, second) in product(slots, repeat=2):
+        for left, right in product(first, second):
+            terms.append(tuple(offset + a*q + b for a, b in zip(left, right)))
+        offset += p*q
+    assert len(terms) == 289 and offset == 49
+
+    energy = trace = 0
+    for a, b, c, d in product(range(7), repeat=4):
+        A, B, C, D = maps[0][a], maps[1][b], maps[2][c], maps[3][d]
+        coefficient = sum(A[i]*B[j]*C[k]*D[l] for i, j, k, l in terms)
+        energy += coefficient**2
+        if (a, b) == (c, d):
+            trace += coefficient
+    deficit = F(energy - 2 * denominator**4 * trace, denominator**8) + 49
+    overlap = F(trace**2, 49 * energy)
+    assert 0 < deficit < F(703, 100)
+    assert overlap > F(8565, 10000)
+    print(f"Seven labels: squared error {float(deficit):.8f}, squared overlap {float(overlap):.8f}.")
+
+
 if __name__ == "__main__":
     check_two_copy_protocol()
+    check_seven_label_maps()
     for width in range(1, 13):
         for vertical_width in range(width + 3):
             verify_construction(width, vertical_width)

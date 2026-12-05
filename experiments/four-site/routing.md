@@ -76,6 +76,8 @@ omitting zero denominators. The squared Bhattacharyya coefficient of the two pro
 
 **Packing near the threshold.** Let $M_n=\max_w r_w\le 2^{2np}$, with $p$ as in the rate formula. A word can supply any strip of length at most $r_w$. Fill rows of a $b$-by-$b$ square in order, trimming the last strip in each row. Less than $M_n$ capacity is discarded per completed row. Therefore $A_n\ge b^2+bM_n$ suffices for exact nonnegative conversion. Conversely, when $b\ge M_n$ and $A_n\le b(b-M_n)$, place whole strips row-by-row, opening the next row whenever the next strip does not fit. Every closed row then contains more than $b-M_n$ cells, so all strips fit and attain the overlap bound. Since $2p<\gamma$, $M_n/\sqrt{A_n}$ decays exponentially. In particular $B_n/\sqrt{A_n}\to1$, including the binomial rounding fluctuations in $A_n$.
 
+The optimal normalized probability errors at width six are exactly $5/18$ in total variation and $5/6$ bit per draw in excess log loss. [Proofs and finite constructions](probability.md)
+
 ## Exact two-copy signed width with two coordinate sites
 
 Suppose that at A and C each word sends its surviving input basis labels injectively to scalar multiples of vectors in a fixed output basis at that site. The two sites may use different bases. B and D may use arbitrary linear maps. **The optimal two-copy width is six over every field** under these conditions.
