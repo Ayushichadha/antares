@@ -71,6 +71,30 @@ def experiment(q, a, b, dims):
         print(f"{d:5} {k:5} {new_k:5} TV {tv(original_counts, replacement_counts):.9f}")
 
 
+def original_support_bound(d, k, count_probabilities, templates):
+    """Mass that falls outside the union of all retained-template supports."""
+    bound = Fraction(0)
+    for weight in range(k + 1):
+        fraction_covered = Fraction(templates * comb(k, weight), comb(d, weight))
+        bound += count_probabilities[weight] * max(0, 1 - fraction_covered)
+    return bound
+
+
+def template_comparison(d, k, replacement_k, original_budget):
+    target = count_law(d, k, Fraction(0), Fraction(1, 2), exact_binomial)
+    model = count_law(
+        d, replacement_k, Fraction(1, 10), Fraction(9, 10), exact_binomial
+    )
+    model_error = tv(target, model)
+    lower = original_support_bound(d, k, target, original_budget)
+    assert model_error < lower
+    print(
+        f"{d} items: {comb(d, replacement_k)} replacement templates TV {float(model_error):.9f}; "
+        f"{original_budget} original templates TV at least {float(lower):.9f}"
+    )
+    return target
+
+
 if __name__ == "__main__":
     experiment(9 / 25, 0, 0.5, [50, 200, 800, 3200, 3221])
     experiment(7 / 16, 0.1, 0.5, [16, 64, 256, 1024, 4096])
@@ -85,3 +109,11 @@ if __name__ == "__main__":
         < 1e-14
     )
     print("Exact rational TV for first row:", exact)
+    template_comparison(20, 7, 2, 190)
+    target = template_comparison(50, 18, 5, 10_000_000)
+    coin_error = tv(target, exact_binomial(50, Fraction(9, 50)))
+    lower = original_support_bound(50, 18, target, 1_000_000)
+    assert coin_error < lower
+    print(
+        f"One independent product TV {float(coin_error):.9f}; one million original templates TV at least {float(lower):.9f}"
+    )
