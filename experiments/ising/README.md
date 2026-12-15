@@ -2,6 +2,8 @@
 
 An Ising model assigns a weight to each possible grid of plus and minus spins. Converting those weights into probabilities requires their sum, the **partition function**. For a 32 × 32 grid the sum has 2¹⁰²⁴ terms. An ordinary square grid has fast exact methods at zero magnetic field. Adding both diagonals in every square breaks the direct planar construction.
 
+**Stronger interactions.** A [follow-up on a published open Ising lattice](strong.md) bounds heat capacity per spin on systems of 72, 288 and 1,152 spins. The factor by which heat capacity grows between sizes increases in one regime and decreases in the other, even allowing small temperature changes. This uses a corrected boundary MPS and interval arithmetic. A [separate refinement of the original solver](cylinder.md) handles moderate diagonals on homogeneous squares.
+
 We tested a replacement for each crossed square that lets us calculate the partition of a nearby model exactly in real arithmetic. A reverse pass measures the omitted interaction. Convexity then gives a lower and an upper bound for the original partition. This uses the geometry of the [earlier crossed-copy problem](../planar/finite.md), with a different algorithm and error criterion. Directly reusing the two switched layouts failed 16 of 24 scaled-noise tests with exact controls.
 
 **Result.** On 84 test grids with weak diagonals, the geometric midpoint of our bounds is within 0.60% of the full partition function. Arbitrary-precision interval arithmetic verified the bounds. The small double-precision solver is faster and reports the approximation interval without enclosing rounding error. With stronger diagonals it often gives an interval too wide to be useful.
@@ -90,7 +92,7 @@ Each output line contains the log partition of the solvable reference, the lower
 
 For nonuniform couplings use `sweep L grid - 1 < weights.txt`. Supply four whitespace-separated arrays in row-major order. They are horizontal L×(L−1), vertical (L−1)×L, slash (bottom left to top right) and backslash (top left to bottom right), both (L−1)×(L−1). All values must be strictly between −1 and 1. The code assumes zero magnetic field. Near-unit weights can cause numerical instability.
 
-The separate interval proof uses Python with `python-flint` 0.9.0. The default replays the 32×32 example. The panel verifies both weak regimes and recomputes unresolved likelihood thresholds using strip variances. The argument 3 selects three worker processes. Replaying the panel takes minutes on a CPU. The stress panel has no Arb accuracy claim.
+The separate interval proof uses Python with `python-flint` 0.9.0. The default replays the 32×32 example. The panel verifies both weak regimes and recomputes unresolved likelihood thresholds using strip variances. The argument 3 selects three worker processes. Replaying the panel takes minutes on a CPU. The first-moment solver has no Arb accuracy claim on the stress panel. The [follow-up verifier](strong.md#reproduction) covers it with a corrected MPS.
 
 ```sh
 python enclose.py

@@ -209,15 +209,84 @@ def timings():
     write("timings", rows)
 
 
+def strong():
+    """Reproduce square stress controls, including expensive Gaussian variances."""
+    from itertools import product
+
+    rows = []
+    stress = product(
+        [7, 11, 15, 19, 23, 31, 39], [0.18, sqrt(2) - 1, 0.62], [-0.04, 0.04]
+    )
+    harder = product(
+        [8, 12, 16, 20, 24, 32, 40, 48],
+        [0.25, 0.4, 0.55],
+        [-0.08, 0.08, -0.16, 0.16, -0.32, 0.32],
+    )
+    for panel, grid in (("stress", stress), ("harder", harder)):
+        for n, t, r in grid:
+            exact = call("transfer", n, t, r, 1)[0][0] if n <= 20 else None
+
+            def record(method, lo, hi, panel=panel, n=n, t=t, r=r, exact=exact):
+                if exact is not None and not lo - 1e-8 <= exact <= hi + 1e-8:
+                    raise ArithmeticError((method, n, t, r, lo, exact, hi))
+                rows.append(
+                    {
+                        "panel": panel,
+                        "L": n,
+                        "t": t,
+                        "r": r,
+                        "method": method,
+                        "low": lo,
+                        "high": hi,
+                        "exact": exact,
+                        "passed": hi - lo <= 2 * log(1.01),
+                    }
+                )
+
+            if panel == "stress" or n <= 20:
+                values = call("cylinder", n, t, r, 8, 1)[0]
+                for j, label in enumerate(("moment", "plain", "even", "strip")):
+                    record(label, *values[3 + 2 * j : 5 + 2 * j])
+            for q, mode, chi in [
+                (6, 1, 12),
+                (6, 2, 12),
+                (6, 2, 16),
+                (6, 3, 6),
+                (6, 3, 8),
+                (12, 2, 12),
+                (12, 2, 16),
+                (12, 3, 8),
+                (12, 3, 12),
+                (12, 4, 6),
+            ]:
+                if panel == "stress" and q == 12:
+                    continue
+                _, lo, hi, _ = call("boundary", n, t, r, chi, 1, mode, "-", q)[0]
+                record(f"mode{mode}-q{q}-chi{chi}", lo, hi)
+        for label in sorted({a["method"] for a in rows if a["panel"] == panel}):
+            passed = [
+                a["passed"]
+                for a in rows
+                if a["panel"] == panel and a["method"] == label
+            ]
+            print(panel, label, sum(passed), "/", len(passed), flush=True)
+    write("strong", rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("binaries", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--mode", choices=["checks", "timings", "all"], default="all")
+    parser.add_argument(
+        "--mode", choices=["checks", "timings", "all", "strong"], default="all"
+    )
     args = parser.parse_args()
     BIN = args.binaries.resolve()
     OUT = args.output
     OUT.mkdir(exist_ok=True, parents=True)
+    if args.mode == "strong":
+        strong()
+        raise SystemExit
     if args.mode != "timings":
         disorder()
         cases()
