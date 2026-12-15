@@ -1,5 +1,7 @@
 # How many planar pairings reproduce crossed binary links?
 
+**Scope.** The result here requires a perfect matching in each term. Allowing fixed single ports reduces the star’s positive cost from sixteen to two. The [slicing comparison](slicing.md) proves a different four-versus-eight separation under that broader rule and checks actual arithmetic costs. The [noisy model](noise.md) studies how the choice of layout affects approximation.
+
 Put an even number of ports around a circle. A requested link gives its two endpoints the same fair bit, independent of all other requested links. A branch may use any noncrossing perfect matching of the ports. Each edge supplies a two-dimensional equality tensor, and each endpoint applies its own real linear map. Add the branches, allowing repeated matchings. Cost counts branches. With nonnegative maps, a normalized output is a mixture of products over edges. Each edge can generate any nonnegative two-by-two table by transforming one endpoint of its equality tensor. The signed version allows negative intermediate coefficients and requires the same final target.
 
 For four requested links on eight ports, a connected crossing pattern costs **16 nonnegative branches**. **Eight signed branches suffice**. With only eight nonnegative branches, the optimal excess expected log loss is **one bit per observation**. Both models can choose from every planar perfect matching. The statements below give families of arbitrary size.
