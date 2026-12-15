@@ -13,6 +13,23 @@ The cost is $\log_2 r/n$ for $r$ terms. The required rate is the infimum asympto
 
 The difference is in the exponent of the number of mixture components. These are asymptotic bounds. Directly drawing the original two bits and the two errors is already easy. The operational question is how many components a flat, constrained probability model needs to approximate the joint law. The improvement uses positive probabilities throughout. Its source is the ability to vary which link is represented directly.
 
+## What the rate means in a finite model
+
+At 25% copying error on two squares, changing the wiring takes the minimum component count from three to two at 15% total variation. With weaker links there is a regime where two terms reach 3% error and every fixed layout needs at least linearly many terms. The two statements use different noise assumptions.
+
+| Question | Evidence |
+| --- | --- |
+| Does the gap survive at finite size, including signed competitors? | [Exact counts at two squares and bounds at 1,024 and 4,096](finite.md) |
+| What if each link weakens as the number of squares grows? | [Error curve, rank thresholds and cancellation costs](weak.md) |
+| Which pairings are actually necessary? | [Five regimes and four certified transitions](phases.md) |
+| How many layouts must be available? | [Layout budget, small libraries and a restricted switching control](layout.md) |
+
+**Origin and scope.** The four corners come from the example in the introduction to [OpenAI’s geometry manuscript](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf). Section 4.1 traces the crossing construction to [Anthropic](https://github.com/anthropics/formal-math/blob/main/eth/paper.pdf). The noise, fixed port order, global mixture cost and approximation criterion are choices made here. This experiment does not improve a matrix multiplication exponent.
+
+If the representation can compose local mixtures, it is easy to generate the law exactly with O(n) operations. Even in the given port order, a tensor train can store A, then (A,B), then B while emitting C, then reset after emitting D. Its maximum width is four. The AB versus CD matrix has rank four for p<1/2, so that width is optimal for this order. If crossing edges are allowed, a single product on the requested links suffices. These controls limit the interpretation of the savings to flat mixtures with the specified geometric constraint.
+
+Mixtures with changing tree structure already appear in [Meilă and Jordan, §3](https://www.jmlr.org/papers/volume1/meila00a/meila00a.pdf). [Gonçalves and Zuidberg Dos Mártires, Theorem 5.2](https://arxiv.org/abs/2612.18359) give a different exact separation for structured and unstructured probabilistic circuits. [Yu and Tan, §7.2](https://arxiv.org/abs/2211.01788) discuss approximate nonnegative rank and common information for matrices. The narrower questions here concern a specific matching dictionary, cross-block edges and the amount of signed cancellation allowed.
+
 ## A general rate formula
 
 For a fixed finite block and a target law $P$, let $\mathcal V$ be all one-block probability products on allowed noncrossing partial matchings. Include all singleton layouts. Write $H$ for entropy in bits and define
